@@ -1,3 +1,4 @@
+import { pageKey } from '../ai/page-key';
 import { readableAction } from '../ai/readable-action';
 import { isRedactedField } from './element-utils';
 
@@ -9,7 +10,8 @@ interface SiblingElement {
 }
 
 export interface DOMContext {
-  page: { title: string; path: string };
+  /** `key` identifies the screen for the author's AI notes; it is not written into the prompt. */
+  page: { title: string; path: string; key?: string };
   container: { tag: string; role: string | null; label: string | null } | null;
   heading: string | null;
   siblings: SiblingElement[];
@@ -172,7 +174,7 @@ export function extractDOMContext(el: HTMLElement, action: string): DOMContext {
     : null;
 
   return {
-    page: { title: document.title, path: location.pathname },
+    page: { title: document.title, path: location.pathname, key: pageKey(location.href) },
     container,
     heading: findNearestHeading(el),
     siblings: collectSiblings(el, containerEl),

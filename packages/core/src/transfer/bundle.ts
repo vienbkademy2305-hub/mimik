@@ -46,6 +46,8 @@ function bundleStep(step: Step, options: BundleOptions, secrets: readonly string
   const {
     guideId: _guideId,
     aiPending: _aiPending,
+    // Stays out: it can repeat typed values that stripInputValues removes from the description.
+    aiDescription: _aiDescription,
     replayUnconfirmed: _replayUnconfirmed,
     screenshotId: _screenshotId,
     narratedDescription: _narratedDescription,

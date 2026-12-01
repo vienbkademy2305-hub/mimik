@@ -87,8 +87,13 @@ describe('getLanguageSuffix', () => {
 });
 
 describe('AI_LANGUAGES', () => {
-  it('has 10 supported languages', () => {
-    expect(AI_LANGUAGES).toHaveLength(10);
+  it('has 11 supported languages', () => {
+    expect(AI_LANGUAGES).toHaveLength(11);
+  });
+
+  it('includes Vietnamese', () => {
+    expect(AI_LANGUAGES).toContainEqual({ code: 'vi', label: 'Tiếng Việt' });
+    expect(getLanguageSuffix('vi')).toContain('bằng tiếng Việt');
   });
 
   it('includes English as first entry', () => {

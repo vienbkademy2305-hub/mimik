@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Annotation, ScreenshotEdits } from '@/core/screenshot/types';
+import { type Annotation, DEFAULT_TARGET_COLOR, type ScreenshotEdits } from '@/core/screenshot/types';
 import { diffSnapshots, type SnapshotLike } from '../snapshot-diff';
 import type { ScreenshotBounds, Snapshot } from '../types';
 
@@ -477,7 +477,7 @@ describe('diffSnapshots', () => {
           's1',
           {
             annotations: [],
-            target: { x: 4, y: 6, width: 8, height: 10, border: 'dashed', color: '#4F46E5' },
+            target: { x: 4, y: 6, width: 8, height: 10, border: 'dashed', color: DEFAULT_TARGET_COLOR },
           },
           captured,
         ),

@@ -5,7 +5,7 @@ import { MAX_TITLE_LENGTH, sanitizeGuideTitle } from '@/core/guides/title';
 import type { Step } from '@/core/guides/types';
 import { logger } from '@/core/logger';
 import { composePrompt } from './custom-prompts';
-import { GUIDE_META_JSON_SUFFIX } from './prompts';
+import { DEFAULT_AI_LANGUAGE, GUIDE_META_JSON_SUFFIX } from './prompts';
 import { createModel } from './provider';
 import { unwrapQuotes } from './text';
 
@@ -69,7 +69,7 @@ export async function generateGuideMeta(
 
   const formatted = steps.map((s, i) => `${i + 1}. [${s.place}] ${s.description}`).join('\n');
   const settings = await localStorage.get(['aiLanguage', 'aiPrompts']);
-  const locale = (settings.aiLanguage as string) || 'en';
+  const locale = (settings.aiLanguage as string) || DEFAULT_AI_LANGUAGE;
   const prompt = composePrompt('guide', settings.aiPrompts, locale, formatted);
   const aiModel = createModel(provider, model, apiKey, baseUrl, headers);
   const deadline = new AbortController();

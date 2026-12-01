@@ -1,8 +1,8 @@
 <div align="center"><a name="readme-top"></a>
 
-<img src="apps/extension/public/mascot.svg" width="140" height="140" alt="Mimik mascot" />
+<img src="apps/extension/public/mascot.svg" width="140" height="140" alt="Vienthao mascot" />
 
-# Mimik
+# Vienthao
 
 **English** · [Español](.github/readme/README.es.md) · [Português (BR)](.github/readme/README.pt-BR.md) · [Français](.github/readme/README.fr.md) · [简体中文](.github/readme/README.zh-CN.md)
 
@@ -55,9 +55,9 @@ https://github.com/user-attachments/assets/f71f5898-ee5e-4b22-b9fd-d5b45af73459
 
 ## 👋 Getting Started
 
-Mimik turns any repetitive browser task into a documented, shareable guide in seconds. It runs entirely in your browser. No backend, no account, no telemetry, and nothing ever leaves your device.
+Vienthao turns any repetitive browser task into a documented, shareable guide in seconds. It runs entirely in your browser. No backend, no account, no telemetry, and nothing ever leaves your device.
 
-Whether you're documenting internal tools, writing product tutorials, or onboarding a teammate, Mimik captures every click, keystroke, and navigation automatically so you can focus on the work.
+Whether you're documenting internal tools, writing product tutorials, or onboarding a teammate, Vienthao captures every click, keystroke, and navigation automatically so you can focus on the work.
 
 Every meaningful action becomes a step: clicks on buttons and links, form inputs, keyboard shortcuts, clipboard actions, drag events, and page navigations. Rapid clicks on nearby elements are merged so guides stay clean, and clicks are intercepted before the page navigates away, so nothing is lost on SPAs or full page loads.
 
@@ -71,14 +71,14 @@ Need the recording to look away for a moment? **Pause** stops capture without en
 | Firefox | [![Firefox Version][firefox-version-shield]][firefox-link] | [Firefox Add-ons][firefox-link]  |
 | Edge    | [![Edge Version][edge-version-shield]][edge-link]          | [Microsoft Edge Add-ons][edge-link] |
 
-Available in English, Spanish, Brazilian Portuguese, French, German, and Simplified Chinese. The AI description language is set separately, so you can run Mimik in English and generate guides in Spanish, or any combination.
+Available in English, Spanish, Brazilian Portuguese, French, German, and Simplified Chinese. The AI description language is set separately, so you can run Vienthao in English and generate guides in Spanish, or any combination.
 
 > \[!IMPORTANT]
 >
-> **⭐️ Star the repo** if Mimik saves you time. It helps other people discover it!
+> **⭐️ Star the repo** if Vienthao saves you time. It helps other people discover it!
 
 <a href="https://github.com/westpoint-io/mimik">
-  <img width="100%" alt="Star Mimik on GitHub" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
+  <img width="100%" alt="Star Vienthao on GitHub" src="https://github.com/user-attachments/assets/80d304da-a765-4bde-bf49-b1bdcb4fe804" />
 </a>
 
 <div align="right">
@@ -91,7 +91,7 @@ Available in English, Spanish, Brazilian Portuguese, French, German, and Simplif
 
 ### 🔒 Smart blur
 
-Smart blur is a mode you enter while recording, not an always-on filter. Click **Smart blur** and capture pauses, Mimik detects and masks sensitive data on the page — emails, phone numbers, SSNs, credit cards, IP addresses, MAC addresses — and screenshots of that page keep it hidden once you click **Done**. Toggle each category independently.
+Smart blur is a mode you enter while recording, not an always-on filter. Click **Smart blur** and capture pauses, Vienthao detects and masks sensitive data on the page — emails, phone numbers, SSNs, credit cards, IP addresses, MAC addresses — and screenshots of that page keep it hidden once you click **Done**. Toggle each category independently.
 
 Need to blur something custom? The manual blur picker lets you select any DOM element and mask it across every screenshot where it appears.
 
@@ -130,7 +130,7 @@ https://github.com/user-attachments/assets/f30fbcde-a705-45aa-b7bd-374e4762e6be
 
 ### 🧠 AI descriptions (optional)
 
-Bring your own API key (OpenAI or Anthropic) and Mimik generates human-readable step descriptions like *"Click the **Submit** button to save changes"* instead of the rule-based `Click Submit`.
+Bring your own API key (OpenAI or Anthropic) and Vienthao generates human-readable step descriptions like *"Click the **Submit** button to save changes"* instead of the rule-based `Click Submit`.
 
 Descriptions are generated from a lightweight DOM context (~50-100 tokens), not screenshots. Roughly 15-30x cheaper than vision models. Choose the language you want descriptions in (English, Spanish, Portuguese, French, German, Chinese).
 
@@ -144,7 +144,7 @@ https://github.com/user-attachments/assets/ce797986-56d1-4f72-b149-17463684cdd7
 
 ### ▶️ Guide Me replay
 
-Replay any guide live on a real page. Mimik highlights the next element to click, tracks your progress step by step, and advances automatically as you interact. Perfect for onboarding teammates or walking through a process yourself.
+Replay any guide live on a real page. Vienthao highlights the next element to click, tracks your progress step by step, and advances automatically as you interact. Perfect for onboarding teammates or walking through a process yourself.
 
 https://github.com/user-attachments/assets/8df5662f-e5e1-4a79-9c84-6f38becc4d03
 
@@ -156,7 +156,7 @@ https://github.com/user-attachments/assets/8df5662f-e5e1-4a79-9c84-6f38becc4d03
 
 ### 🎙️ Voice narration (optional)
 
-Talk through the workflow out loud while you record and Mimik turns what you said into the step
+Talk through the workflow out loud while you record and Vienthao turns what you said into the step
 descriptions. Audio is transcribed with your own key (OpenAI or Groq) and matched to the steps it
 belongs to, so you narrate once instead of writing every step by hand.
 
@@ -191,7 +191,7 @@ https://github.com/user-attachments/assets/b7eb0f6f-8957-4dbc-ab23-e23747719244
 ### 🔊 Video voice-over (optional)
 
 Turn it on in the export panel and every step of a video export is read aloud, using your own OpenAI
-or ElevenLabs key. If you already set an OpenAI key for AI descriptions, Mimik reuses it (unless those point at a custom
+or ElevenLabs key. If you already set an OpenAI key for AI descriptions, Vienthao reuses it (unless those point at a custom
 server, whose key stays there) — there is nothing else to sign up for. Narrated steps hold on screen until the voice finishes, so nothing gets
 cut off, and clips are cached locally so re-exporting the same guide costs nothing.
 
@@ -216,7 +216,7 @@ Share guides in whatever format fits your workflow:
 - **DOCX**: open and keep editing in Word
 - **HTML**: self-contained, share anywhere, base64-embedded images
 - **Markdown**: paste into Notion, GitHub, internal docs, wikis
-- **Mimik file**: the only format that imports back — see [Share a guide](#-share-a-guide) below
+- **Vienthao file**: the only format that imports back — see [Share a guide](#-share-a-guide) below
 
 All exports are generated client-side. Nothing touches a server.
 
@@ -231,7 +231,7 @@ https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
 ### 📦 Share a guide
 
 Export a guide as a **`.mimik` file** and someone else can import it into their own
-Mimik — same steps, same screenshots, still editable, and still replayable with Guide
+Vienthao — same steps, same screenshots, still editable, and still replayable with Guide
 Me. It's a plain zip: a manifest, the screenshots, and a `README.md` so the file still
 reads as a document to anyone without the extension.
 

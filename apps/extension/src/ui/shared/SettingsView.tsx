@@ -3,6 +3,7 @@ import { i18n } from '@mimik/core/env';
 import type { VoiceoverProviderKey } from '@mimik/core/export/voiceover/providers';
 import {
   AiSettings,
+  AiTrainingSettings,
   ApiKeysSettings,
   AppearanceSettings,
   BrandingSettings,
@@ -104,6 +105,7 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
           promptsRequest={promptsRequest.section}
           onPromptsRequestHandled={promptsRequest.clear}
         />
+        <AiTrainingSettings />
         <NarrationSettings
           keys={keys}
           onOpenKeys={openKeys}

@@ -1,3 +1,4 @@
+import { DEFAULT_TARGET_COLOR } from '@mimik/core/screenshot/types';
 import { useLayoutEffect, useRef } from 'react';
 
 const PAD = 6;
@@ -54,7 +55,11 @@ export function GuideMeMarker({ target, description, number }: GuideMeMarkerProp
     <>
       <div
         ref={highlight}
-        className="pointer-events-none fixed rounded-sm border-2 border-mascot shadow-[0_0_0_3px_rgba(79,70,229,0.15),0_0_12px_rgba(79,70,229,0.2)] transition-all duration-300"
+        className="pointer-events-none fixed rounded-sm border-2 transition-all duration-300"
+        style={{
+          borderColor: DEFAULT_TARGET_COLOR,
+          boxShadow: `0 0 0 3px ${DEFAULT_TARGET_COLOR}26, 0 0 12px ${DEFAULT_TARGET_COLOR}33`,
+        }}
       />
       <div
         ref={label}

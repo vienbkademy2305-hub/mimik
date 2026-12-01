@@ -1,7 +1,9 @@
+import { rememberCorrection } from '@/core/capture/ai/training';
 import { buildFallbackDescription } from '@/core/capture/step-description';
 import type { NarrationUpdate } from '@/core/capture/voice/narration-updates';
 import type { NarrationTranscript } from '@/core/capture/voice/types';
 import { client, i18n } from '@/core/env';
+import { logger } from '@/core/logger';
 import type { ScreenshotEdits } from '@/core/screenshot/types';
 import type { ParsedBundle } from '@/core/transfer/parse';
 import { db } from './db';
@@ -427,7 +429,25 @@ async function updateCallout(stepId: string, variant: CalloutVariant, color?: st
 }
 
 async function updateStepDescription(stepId: string, description: string, source?: DescriptionSource): Promise<void> {
-  await db.steps.update(stepId, source ? { description, descriptionSource: source } : { description });
+  if (source !== 'manual') {
+    await db.steps.update(stepId, source ? { description, descriptionSource: source } : { description });
+    return;
+  }
+
+  const step = await db.steps.get(stepId);
+  const aiText = step?.aiDescription ?? (step?.descriptionSource === 'ai' ? step.description : undefined);
+  await db.steps.update(stepId, {
+    description,
+    descriptionSource: source,
+    ...(aiText ? { aiDescription: aiText } : {}),
+  });
+  if (!step || !aiText) return;
+  try {
+    await rememberCorrection({ stepId, url: step.url, aiText, userText: description });
+  } catch (err) {
+    // The edit itself is saved; only the lesson is lost.
+    logger.warn('Could not remember a caption correction', err);
+  }
 }
 
 async function applyNarrationToSteps(
@@ -654,8 +674,13 @@ async function addTranscriptLineToStep(
 async function applyAiDescription(stepId: string, description: string): Promise<void> {
   const wrote = await db.transaction('rw', db.steps, async () => {
     const step = await db.steps.get(stepId);
-    if (!step || step.descriptionSource === 'narration') return false;
-    await db.steps.update(stepId, { description, descriptionSource: 'ai', aiPending: false });
+    if (!step || step.descriptionSource === 'narration' || step.descriptionSource === 'manual') return false;
+    await db.steps.update(stepId, {
+      description,
+      aiDescription: description,
+      descriptionSource: 'ai',
+      aiPending: false,
+    });
     return true;
   });
   if (wrote) notifyGuidesChanged({ type: 'mutated' });
@@ -665,9 +690,15 @@ async function clearStepAiPending(stepId: string, description?: string): Promise
   const wrote = await db.transaction('rw', db.steps, async () => {
     const step = await db.steps.get(stepId);
     if (!step) return false;
-    const owned = step.aiPending === true && step.descriptionSource !== 'narration';
+    const owned =
+      step.aiPending === true && step.descriptionSource !== 'narration' && step.descriptionSource !== 'manual';
     if (description && owned) {
-      await db.steps.update(stepId, { description, descriptionSource: 'ai', aiPending: false });
+      await db.steps.update(stepId, {
+        description,
+        aiDescription: description,
+        descriptionSource: 'ai',
+        aiPending: false,
+      });
       return true;
     }
     await db.steps.update(stepId, { aiPending: false });
@@ -694,9 +725,11 @@ async function updateStepCapture(
   elementMeta: ElementMeta,
   screenshotId?: string,
   action?: string,
+  aiPending?: boolean,
 ): Promise<void> {
   const updates: Partial<Step> = { elementMeta };
   if (screenshotId) updates.screenshotId = screenshotId;
+  if (aiPending) updates.aiPending = true;
   if (action) {
     updates.action = action;
     updates.description = buildFallbackDescription(action, elementMeta);

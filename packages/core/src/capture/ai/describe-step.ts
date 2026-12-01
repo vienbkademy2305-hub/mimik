@@ -9,11 +9,19 @@ export interface StepDescription {
   failure: AiFailureUpdate | null;
 }
 
-export async function describeStep(context: string): Promise<StepDescription> {
+export async function describeStep(context: string, page?: string): Promise<StepDescription> {
   const [keys, use] = await Promise.all([readAiCredentials(), readAiUse()]);
   if (!keys || !use.steps) return { text: null, failure: null };
   try {
-    const text = await getAIDescription(context, keys.provider, keys.model, keys.apiKey, keys.baseUrl, keys.headers);
+    const text = await getAIDescription(
+      context,
+      keys.provider,
+      keys.model,
+      keys.apiKey,
+      keys.baseUrl,
+      keys.headers,
+      ...(page ? [page] : []),
+    );
     return { text: text || null, failure: null };
   } catch (err) {
     const failure = describeAiFailure(err);

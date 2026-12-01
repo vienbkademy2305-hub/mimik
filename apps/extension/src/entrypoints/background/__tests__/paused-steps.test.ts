@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { DOMContext } from '@/core/capture/dom/context';
 import { CaptureState } from '@/core/capture/machine';
 import type { ElementMeta } from '@/core/guides/types';
 import { handleCaptureStep, handleFinalizeInputStep, handleUpdateInputStep } from '../step-pipeline';
@@ -10,6 +11,14 @@ const updateStepDescription = vi.fn();
 const stepsUpdate = vi.fn();
 const updateStepCapture = vi.fn();
 const captureVisibleTab = vi.fn();
+const getStep = vi.fn();
+let hasAiKey = false;
+
+vi.mock('@/core/capture/ai/read-ai-credentials', () => ({
+  readAiCredentials: async () => (hasAiKey ? { apiKey: 'test-key' } : null),
+}));
+vi.mock('@/core/capture/ai/read-ai-use', () => ({ readAiUse: async () => ({ steps: true, guide: true }) }));
+vi.mock('../describe-dom-step', () => ({ describeDomStep: vi.fn() }));
 
 vi.mock('../actor', () => ({
   getActor: () => ({
@@ -22,7 +31,7 @@ vi.mock('@/core/guides/service', () => ({
   addStepToGuide: vi.fn(),
   clearStepAiPending: vi.fn(),
   createStep: vi.fn(),
-  getStep: vi.fn(),
+  getStep: (...args: unknown[]) => getStep(...args),
   saveScreenshot: vi.fn(),
   updateStepCapture: (...args: unknown[]) => updateStepCapture(...args),
   updateStepDescription: (...args: unknown[]) => updateStepDescription(...args),
@@ -52,6 +61,30 @@ const meta = { rect: { x: 0, y: 0, width: 10, height: 10 }, devicePixelRatio: 1 
 beforeEach(() => {
   vi.clearAllMocks();
   state = CaptureState.RECORDING;
+  hasAiKey = false;
+});
+
+describe('AI captions for input steps', () => {
+  const domContext = { page: { title: 't', path: '/' } } as DOMContext;
+
+  it('marks the finalized step as pending, otherwise the AI text is thrown away', async () => {
+    hasAiKey = true;
+    getStep.mockResolvedValue({ guideId: 'guide-1' });
+    captureVisibleTab.mockRejectedValue(new Error('no tab in this harness'));
+
+    await handleFinalizeInputStep('step-1', meta, domContext, true);
+
+    expect(updateStepCapture).toHaveBeenCalledWith('step-1', meta, undefined, undefined, true);
+  });
+
+  it('leaves the step alone when no AI key is set', async () => {
+    getStep.mockResolvedValue({ guideId: 'guide-1' });
+    captureVisibleTab.mockRejectedValue(new Error('no tab in this harness'));
+
+    await handleFinalizeInputStep('step-1', meta, domContext, true);
+
+    expect(updateStepCapture).toHaveBeenCalledWith('step-1', meta, undefined, undefined);
+  });
 });
 
 describe('step writes while PAUSED', () => {

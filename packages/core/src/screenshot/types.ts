@@ -3,6 +3,7 @@ import type { ScreenshotBounds } from '@/core/guides/types';
 export type TargetBorder = 'dashed' | 'solid';
 
 export const TARGET_COLORS = [
+  '#EF4444',
   '#4F46E5',
   '#F43F5E',
   '#EC4899',
@@ -13,7 +14,7 @@ export const TARGET_COLORS = [
   '#EAB308',
 ] as const;
 
-export const DEFAULT_TARGET_COLOR = '#4F46E5';
+export const DEFAULT_TARGET_COLOR = '#EF4444';
 
 export interface ClickTarget extends ScreenshotBounds {
   border: TargetBorder;

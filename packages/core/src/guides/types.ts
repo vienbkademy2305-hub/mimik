@@ -1,6 +1,7 @@
 import type { CustomPrompts } from '@/core/capture/ai/custom-prompts';
 import type { AIApiKeys, AiChoice, ApiKeys, ServerHeader } from '@/core/capture/ai/keys';
 import type { AIProtocol } from '@/core/capture/ai/models';
+import type { AiCorrection, AiNote } from '@/core/capture/ai/training';
 import type { VoiceProvider } from '@/core/capture/voice/transcribe';
 import type { TranscriptLine } from '@/core/capture/voice/types';
 import type { BrandLogo } from '@/core/export/branding';
@@ -43,6 +44,8 @@ export interface Step {
   inputValue?: string;
   descriptionSource?: DescriptionSource;
   narratedDescription?: string;
+  /** What the AI wrote, kept so that a later manual edit can be learned from. */
+  aiDescription?: string;
   aiPending?: boolean;
   replayUnconfirmed?: boolean;
   blockType?: BlockType;
@@ -80,6 +83,8 @@ export interface Settings {
   aiProvider: AiChoice;
   aiModel: string;
   aiPrompts: CustomPrompts;
+  aiNotes: AiNote[];
+  aiCorrections: AiCorrection[];
   aiBaseUrl: string;
   aiServerUrl: string;
   aiServerProtocol: AIProtocol;

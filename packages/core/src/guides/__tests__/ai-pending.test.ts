@@ -23,6 +23,8 @@ const { broadcasts } = vi.hoisted(() => {
   return { broadcasts };
 });
 
+import { fakeBrowser } from 'wxt/testing/fake-browser';
+import { loadCorrections } from '@/core/capture/ai/training';
 import { db } from '../db';
 import {
   applyAiDescription,
@@ -102,6 +104,40 @@ describe('clearStepAiPending', () => {
     const step = await db.steps.get('s1');
     expect(step?.description).toBe(AI_TEXT);
     expect(step?.descriptionSource).toBe('ai');
+  });
+
+  it('never overwrites a description the reader typed themselves', async () => {
+    await seedPendingStep('s1', { descriptionSource: 'manual' });
+
+    await clearStepAiPending('s1', AI_TEXT);
+    await applyAiDescription('s1', AI_TEXT);
+
+    const step = await db.steps.get('s1');
+    expect(step?.description).toBe(FALLBACK);
+    expect(step?.descriptionSource).toBe('manual');
+    expect(step?.aiPending).toBe(false);
+  });
+
+  it('learns from a manual edit of an AI caption', async () => {
+    await fakeBrowser.storage.local.clear();
+    await seedPendingStep('s1');
+    await clearStepAiPending('s1', AI_TEXT);
+
+    await updateStepDescription('s1', 'Press Save', 'manual');
+    await updateStepDescription('s1', 'Press Save to finish', 'manual');
+
+    expect(await loadCorrections()).toEqual([
+      { stepId: 's1', page: 'example.com/settings', aiText: AI_TEXT, userText: 'Press Save to finish' },
+    ]);
+  });
+
+  it('learns nothing from editing a caption the AI did not write', async () => {
+    await fakeBrowser.storage.local.clear();
+    await db.steps.add(makeStep({ id: 's1', descriptionSource: 'heuristic' }));
+
+    await updateStepDescription('s1', 'Press Save', 'manual');
+
+    expect(await loadCorrections()).toEqual([]);
   });
 
   it('says nothing when the step was not spinning in the first place', async () => {

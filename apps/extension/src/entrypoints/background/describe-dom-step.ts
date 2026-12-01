@@ -4,7 +4,8 @@ import { clearStepAiPending } from '@/core/guides/service';
 import { broadcastAiToPanel } from '@/lib/port/broadcast-ai-to-panel';
 
 export async function describeDomStep(stepId: string, domContext: DOMContext): Promise<void> {
-  const { text, failure } = await describeStep(serializeDOMContext(domContext));
+  const page = domContext.page.key ?? domContext.page.path;
+  const { text, failure } = await describeStep(serializeDOMContext(domContext), page);
   await clearStepAiPending(stepId, text ?? undefined);
   if (failure) broadcastAiToPanel({ type: 'AI_UPDATE', ...failure });
 }

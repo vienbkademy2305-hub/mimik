@@ -61,6 +61,7 @@ export function composePrompt(
   stored: CustomPrompts | undefined,
   locale: string,
   data: string,
+  guidance = '',
 ): string {
   const parts = [`${DATA_LABEL[section]}\n${data}`, resolvePrompt(section, stored, locale)];
   const instructions = stored?.[section]?.instructions;
@@ -69,5 +70,5 @@ export function composePrompt(
       `Additional instructions from the user (always follow these):\n${instructions.trim().slice(0, MAX_INSTRUCTIONS_LENGTH)}`,
     );
   }
-  return parts.join('\n\n') + getLanguageSuffix(locale);
+  return parts.join('\n\n') + guidance + getLanguageSuffix(locale);
 }

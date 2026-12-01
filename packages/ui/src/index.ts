@@ -1,5 +1,6 @@
 export { AiFailureNotice } from './ai/components/AiFailureNotice';
 export { AiSettings } from './ai/components/AiSettings';
+export { AiTrainingSettings } from './ai/components/AiTrainingSettings';
 export { ApiKeysSettings } from './ai/components/ApiKeysSettings';
 export { KeyStatusNote } from './ai/components/KeyStatusNote';
 export { SecretInput } from './ai/components/SecretInput';

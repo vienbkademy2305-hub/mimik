@@ -8,7 +8,7 @@ import type {
   Step,
 } from '@/core/guides/types';
 import { fitRect, isOffImage, keepInside, resolveTarget } from '@/core/screenshot/geometry';
-import type { Annotation, ScreenshotEdits } from '@/core/screenshot/types';
+import { type Annotation, DEFAULT_TARGET_COLOR, type ScreenshotEdits } from '@/core/screenshot/types';
 
 export const BUNDLE_VERSION = 1;
 
@@ -20,7 +20,7 @@ export const README_PATH = 'README.md';
 
 export type BundleStep = Omit<
   Step,
-  'guideId' | 'aiPending' | 'replayUnconfirmed' | 'screenshotId' | 'narratedDescription'
+  'guideId' | 'aiPending' | 'aiDescription' | 'replayUnconfirmed' | 'screenshotId' | 'narratedDescription'
 >;
 
 export interface BundleScreenshot {
@@ -174,7 +174,7 @@ function edits(value: unknown, img: { width: number; height: number }): Screensh
     if (rect && isObject(value.target)) {
       result.target = {
         ...rect,
-        color: str((value.target as Record<string, unknown>).color) ?? '#4F46E5',
+        color: str((value.target as Record<string, unknown>).color) ?? DEFAULT_TARGET_COLOR,
         border: oneOf((value.target as Record<string, unknown>).border, ['dashed', 'solid'] as const) ?? 'dashed',
       };
     }

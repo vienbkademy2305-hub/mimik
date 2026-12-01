@@ -9,6 +9,7 @@ import {
   screenshotForElement,
   snapZoom,
 } from '@/core/screenshot/record';
+import { DEFAULT_TARGET_COLOR } from '@/core/screenshot/types';
 
 const meta: ElementMeta = {
   textContent: null,
@@ -35,7 +36,7 @@ describe('screenshotForElement', () => {
       width: 200,
       height: 80,
       border: 'dashed',
-      color: '#4F46E5',
+      color: DEFAULT_TARGET_COLOR,
     });
   });
 

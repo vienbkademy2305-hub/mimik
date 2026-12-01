@@ -1,4 +1,10 @@
-export const STEP_DESCRIPTION_PROMPT = `You are describing steps in a browser workflow guide. Given the details above about a user action on a web page, write a single concise sentence describing this step.
+export const STEP_DESCRIPTION_PROMPT = `You are describing steps in a browser workflow guide for someone who has never used this web application. Given the details above about a user action on a web page, write one or two imperative sentences that tell the reader exactly how to perform this step.
+
+- Name the kind of control (button, link, tab, field, checkbox, dropdown, menu item) and give its label.
+- Say where the control is, using the page title, heading, section or dialog from the details.
+- For a field or dropdown, include the value that was entered or chosen, unless it is shown as ***.
+- Add what the step is for only when the labels make it obvious.
+- Never describe what happens after the action, and never mention a control or value that is not in the details.
 
 Examples of good descriptions:
 {{examples}}
@@ -74,9 +80,12 @@ export const AI_LANGUAGES = [
   { code: 'ru', label: 'Русский' },
   { code: 'ja', label: '日本語', beta: true },
   { code: 'ko', label: '한국어', beta: true },
+  { code: 'vi', label: 'Tiếng Việt' },
 ] as const;
 
 export type AILanguageCode = (typeof AI_LANGUAGES)[number]['code'];
+
+export const DEFAULT_AI_LANGUAGE: AILanguageCode = 'vi';
 
 import { resolveByLocale } from './locale';
 
@@ -100,6 +109,7 @@ const LANGUAGE_INSTRUCTIONS: Record<Exclude<AILanguageCode, 'en'>, string> = {
   ja: '\n重要：結果は日本語で書いてください。ボタン、フィールド、ページの名前は翻訳しないでください。',
   ko: '\n중요: 결과를 한국어로 작성해 주세요. 버튼, 필드, 페이지 이름은 번역하지 마세요.',
   'zh-TW': '\n重要：請用台灣繁體中文撰寫結果，使用台灣用語。不要翻譯按鈕、欄位和頁面的名稱。',
+  vi: '\nQUAN TRỌNG: viết kết quả bằng tiếng Việt. Không dịch tên nút, ô nhập hay tên trang.',
 };
 
 export function getLanguageSuffix(locale: string): string {

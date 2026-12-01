@@ -1,5 +1,7 @@
 import { logger } from '@mimik/core/logger';
 import { queueDescription } from '@/core/capture/ai/description-queue';
+import { readAiCredentials } from '@/core/capture/ai/read-ai-credentials';
+import { readAiUse } from '@/core/capture/ai/read-ai-use';
 import type { DOMContext } from '@/core/capture/dom/context';
 import { isLive } from '@/core/capture/is-live';
 import { CaptureState } from '@/core/capture/machine';
@@ -131,13 +133,26 @@ export async function handleFinalizeInputStep(
 ) {
   if (!isLive(getActor().getSnapshot().value)) return;
   const shot = await takeScreenshot(stepId, elementMeta, tabId);
+  let describe: { guideId: string; domContext: DOMContext } | undefined;
   try {
-    await updateStepCapture(stepId, elementMeta, shot.id, typed ? undefined : 'click');
+    const guideId = (await getStep(stepId))?.guideId;
+    if (domContext && guideId && (await writesStepCaptions())) describe = { guideId, domContext };
+    // clearStepAiPending only writes AI text into a step that is marked as pending.
+    const pending: [aiPending?: boolean] = describe ? [true] : [];
+    await updateStepCapture(stepId, elementMeta, shot.id, typed ? undefined : 'click', ...pending);
     if (shot.src) cardFeed.update(stepId, { src: shot.src });
+    if (describe) cardFeed.update(stepId, { pending: true });
   } finally {
     cardFeed.setBusy(false);
   }
 
-  const guideId = (await getStep(stepId))?.guideId;
-  if (domContext && guideId) queueDescription(guideId, () => describeDomStep(stepId, domContext));
+  if (describe) {
+    const { guideId, domContext: context } = describe;
+    queueDescription(guideId, () => describeDomStep(stepId, context));
+  }
+}
+
+async function writesStepCaptions(): Promise<boolean> {
+  const [credentials, use] = await Promise.all([readAiCredentials(), readAiUse()]);
+  return credentials !== null && use.steps;
 }

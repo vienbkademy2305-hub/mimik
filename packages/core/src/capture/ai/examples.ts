@@ -249,6 +249,30 @@ const EXAMPLES: Record<AILanguageCode, PromptExamples> = {
       '設定哪些 Slack 頻道會傳送桌面通知，並設定勿擾時段。',
     ],
   },
+  vi: {
+    steps: [
+      'Ở cuối biểu mẫu, bấm nút Submit để gửi',
+      'Trong hộp thoại Create user, nhập địa chỉ email vào ô Email',
+      'Mở danh sách Role và chọn "Admin" cho người dùng',
+      'Trên thanh điều hướng, bấm liên kết Settings',
+    ],
+    titles: [
+      'Duyệt Pull Request trên web-app',
+      'Cấu hình thông báo trên Slack',
+      'Nộp báo cáo chi phí trên Workday',
+      'Tạo repository trong tổ chức GitHub',
+    ],
+    screenSteps: [
+      'Bấm "Downloads" trong File Explorer',
+      'Chọn "Dark" trong danh sách Theme',
+      'Nhập "Quarterly report" làm tên tệp',
+      'Nhấn Ctrl+S để lưu tài liệu',
+    ],
+    descriptions: [
+      'Đặt lại mật khẩu cho người dùng bị khóa từ trang quản trị Okta. Dành cho nhân viên hỗ trợ CNTT.',
+      'Chọn kênh Slack gửi thông báo trên máy tính và đặt khung giờ không làm phiền.',
+    ],
+  },
 };
 
 export function resolveExamples(locale: string): PromptExamples {

@@ -2,8 +2,8 @@ meta:
   locale: ru
 
 app:
-  name: Mimik
-  store_title: "Mimik: пошаговые гайды и инструкции"
+  name: Vienthao
+  store_title: "Vienthao: пошаговые гайды и инструкции"
   description: "Записывайте любой сценарий в браузере как пошаговый гайд. Правка, озвучка, экспорт в видео, PDF или DOCX. Локально, открытый код."
 
 common:
@@ -110,11 +110,11 @@ settings:
   recordTyping: Записывать ввод текста
   recordTypingHint: "Всё, что вы вводите в одно поле, становится одним шагом."
   microphoneAccess: Доступ к микрофону
-  microphoneAccessAsk: "Браузер один раз спросит разрешение, прежде чем Mimik сможет вас слышать."
+  microphoneAccessAsk: "Браузер один раз спросит разрешение, прежде чем Vienthao сможет вас слышать."
   microphoneAccessAllow: Разрешить
   title: Настройки
   aiDescriptions: Описания шагов
-  aiDescriptionsHint: Mimik пишет текст каждого шага и название гайда с помощью вашего AI-провайдера.
+  aiDescriptionsHint: Vienthao пишет текст каждого шага и название гайда с помощью вашего AI-провайдера.
   aiUseFor: "Использовать AI для"
   aiForSteps: "Описания шагов"
   aiForStepsHint: "Текст под каждым скриншотом."
@@ -133,10 +133,10 @@ settings:
   clearKey: Удалить ключ
   aiLanguage: Язык описаний
   aiAdvanced: "Дополнительно"
-  aiAdvancedHint: "Просмотр и изменение промптов, которые отправляет Mimik."
+  aiAdvancedHint: "Просмотр и изменение промптов, которые отправляет Vienthao."
   aiPromptsTitle: "AI-промпты"
-  aiPromptsHint: "Измените то, о чём Mimik просит вашего AI-провайдера, или добавьте свои правила ниже."
-  aiPromptLabel: "Промпт Mimik"
+  aiPromptsHint: "Измените то, о чём Vienthao просит вашего AI-провайдера, или добавьте свои правила ниже."
+  aiPromptLabel: "Промпт Vienthao"
   aiPromptDefault: "По умолчанию"
   aiPromptEdited: "Изменён"
   aiPromptReset: "Сбросить промпт"
@@ -167,17 +167,17 @@ settings:
   addKey: Добавить ключ
   noKey: Нет ключа
   voiceover: Закадровый голос для видео
-  voiceoverHint: Mimik зачитывает текст каждого шага поверх экспортированного видео.
+  voiceoverHint: Vienthao зачитывает текст каждого шага поверх экспортированного видео.
   voiceoverServerNeedsOpenai: "Для закадрового голоса нужен сервер, совместимый с OpenAI."
   voiceSample: "Проверить голос"
   voiceSampleStop: "Остановить"
   voiceSampleLoading: "Создаём пробу…"
   voiceSampleText: "Так будет звучать закадровый голос ваших руководств."
   voiceSampleFailed: "Проверка не удалась: $1"
-  voiceSampleUnreadable: "Ответ не является звуком, который Mimik может воспроизвести."
+  voiceSampleUnreadable: "Ответ не является звуком, который Vienthao может воспроизвести."
   voiceSampleCheckVoice: "Сервер не указал причину. Проверьте, что у этой модели есть голос с таким именем."
   voice: Голос
-  voiceNarrationHint: "Проговаривайте свои действия, и Mimik напишет каждый шаг по вашим словам."
+  voiceNarrationHint: "Проговаривайте свои действия, и Vienthao напишет каждый шаг по вашим словам."
   voiceNarration: Озвучка
   aiNoKey: "API-ключ не задан, поэтому для шагов будут использоваться простые описания по правилам."
   microphone: Микрофон
@@ -186,12 +186,12 @@ settings:
   microphoneGrantAccess: Разрешить доступ к микрофону
   microphoneNone: Микрофон не найден. Подключите его — он появится здесь.
   microphoneUnavailable: Микрофон недоступен
-  microphoneMissing: "Выбранный микрофон сейчас недоступен, поэтому Mimik использует системный по умолчанию."
+  microphoneMissing: "Выбранный микрофон сейчас недоступен, поэтому Vienthao использует системный по умолчанию."
   microphoneTest: Проверить микрофон
   microphoneStatusAllowed: Разрешён
   microphoneStatusBlocked: Заблокирован
   microphoneStatusPending: Ещё не разрешён
-  microphoneBlocked: Браузер блокирует микрофон для Mimik. Откройте настройки сайта по значку слева от адресной строки и выберите «Разрешить» для микрофона.
+  microphoneBlocked: Браузер блокирует микрофон для Vienthao. Откройте настройки сайта по значку слева от адресной строки и выберите «Разрешить» для микрофона.
   microphoneUnblockHow: Как снять блокировку?
   microphoneTestStop: Остановить проверку
   microphoneTestFailed: Не удалось открыть этот микрофон. Выберите другой и попробуйте снова.
@@ -210,7 +210,7 @@ settings:
   footerLinePlaceholder: "Например: Конфиденциально — только для внутреннего использования"
   footerPresetConfidential: Конфиденциально — только для внутреннего использования
   footerPresetNoDistribute: Не распространять
-  attribution: "Показывать \"Made with Mimik\""
+  attribution: "Показывать \"Made with Vienthao\""
   saveSettings: Сохранить настройки
   saved: Сохранено
   validatingKey: Проверка ключа…
@@ -233,7 +233,7 @@ settings:
   machineTranslated: "Этот язык переведён с помощью ИИ, поэтому некоторые фразы могут звучать неточно. Нашли ошибку? Откройте pull request на GitHub."
   fixTranslation: "Исправить перевод"
   languageBeta: "Бета"
-  aboutSection: "О Mimik"
+  aboutSection: "О Vienthao"
   appearance: "Оформление"
   appearanceHint: "Светлое, тёмное или как в системе."
   recordingControls: "Управление записью"
@@ -244,7 +244,7 @@ settings:
   themeLight: "Светлое"
   themeDark: "Тёмное"
   starCtaTitle: "Нравится то, что вы видите?"
-  starCtaMessage: "Звезда на GitHub помогает другим находить Mimik и поддерживает нас!"
+  starCtaMessage: "Звезда на GitHub помогает другим находить Vienthao и поддерживает нас!"
   starOnGithub: Поставить звезду на GitHub
 
 blurPresets:
@@ -266,8 +266,8 @@ desktop:
   tipLabel: "Совет:"
   hintStartStop: "нажмите $1, чтобы начать или закончить запись."
   hintCapture: "нажмите $1, чтобы записать шаг без клика."
-  micAccessAsk: "macOS один раз спросит разрешение, прежде чем Mimik сможет вас слышать."
-  micAccessRefused: Доступ запрещён. Включите Mimik в разделе «Конфиденциальность и безопасность».
+  micAccessAsk: "macOS один раз спросит разрешение, прежде чем Vienthao сможет вас слышать."
+  micAccessRefused: Доступ запрещён. Включите Vienthao в разделе «Конфиденциальность и безопасность».
   armed: Готово
   screenshotDelay: Задержка скриншота
   keepClicksBeyondArea: Записывать клики вне области
@@ -281,30 +281,30 @@ desktop:
   modeArea: Область
   drawArea: "Потяните, чтобы выделить область записи"
   startSheetTitle: Начать запись
-  permissionsTitle: Разрешите Mimik записывать
-  permissionsIntro: "Mimik нужны два разрешения, прежде чем начать запись."
+  permissionsTitle: Разрешите Vienthao записывать
+  permissionsIntro: "Vienthao нужны два разрешения, прежде чем начать запись."
   permissionAccessibility: Универсальный доступ
-  permissionAccessibilityHint: "Позволяет Mimik видеть, что вы нажимаете и вводите."
+  permissionAccessibilityHint: "Позволяет Vienthao видеть, что вы нажимаете и вводите."
   permissionScreen: Запись экрана
-  permissionScreenHint: Позволяет Mimik делать скриншот для каждого шага.
-  permissionScreenRestart: "Перезапустите Mimik, чтобы закончить включение."
-  permissionRestart: Перезапустить Mimik
+  permissionScreenHint: Позволяет Vienthao делать скриншот для каждого шага.
+  permissionScreenRestart: "Перезапустите Vienthao, чтобы закончить включение."
+  permissionRestart: Перезапустить Vienthao
   moreStepsAfter: Новые шаги будут вставлены после шага $1.
   moreStepsFirst: Новые шаги будут вставлены перед шагом 1.
   startButton: Начать
   shortcutsSection: Сочетания клавиш
   generalSection: Общие
   appLanguage: Язык приложения
-  appLanguageHint: Язык экранов самого Mimik. У описаний шагов своя настройка языка.
+  appLanguageHint: Язык экранов самого Vienthao. У описаний шагов своя настройка языка.
   languageSystem: Как в системе
   cardLanguage: Язык
   cardStartup: Запуск
   cardUpdates: Обновления
   startAtLogin: Запускать при входе в систему
-  startAtLoginHint: "Mimik открывается в трее, без окна."
-  startAtLoginHintMac: Mimik открывается при входе в систему.
+  startAtLoginHint: "Vienthao открывается в трее, без окна."
+  startAtLoginHintMac: Vienthao открывается при входе в систему.
   version: Версия $1
-  versionHint: "Mimik проверяет обновления, пока работает."
+  versionHint: "Vienthao проверяет обновления, пока работает."
   checkUpdates: Проверить обновления
   lastChecked: "Последняя проверка: $1"
   checking: "Проверка…"
@@ -317,19 +317,19 @@ desktop:
   restart: "Перезапустить"
   trayChecking: "Проверка обновлений…"
   trayDownloading: "Загрузка обновления $1%"
-  trayQuit: Выйти из Mimik
-  trayRecording: "Mimik записывает. Нажмите, чтобы закончить."
-  cannotRecord: Mimik не может записывать
-  needsX11: "Для записи других приложений нужен сеанс X11. Выйдите из системы, выберите на экране входа сеанс Xorg или X11 и снова запустите Mimik. Для записи в браузере используйте расширение Mimik."
+  trayQuit: Выйти из Vienthao
+  trayRecording: "Vienthao записывает. Нажмите, чтобы закончить."
+  cannotRecord: Vienthao не может записывать
+  needsX11: "Для записи других приложений нужен сеанс X11. Выйдите из системы, выберите на экране входа сеанс Xorg или X11 и снова запустите Vienthao. Для записи в браузере используйте расширение Vienthao."
   getExtension: "Установить расширение"
   updateReady: Обновление готово
-  updateReadyMessage: "Перезапустите Mimik, чтобы установить версию $1."
+  updateReadyMessage: "Перезапустите Vienthao, чтобы установить версию $1."
   later: Позже
   updateFailed: "Сервер обновлений недоступен"
   upToDate: "У вас последняя версия"
   cardScreenshots: Скриншоты
   cardGlobalKeys: Глобальные клавиши
-  cardGlobalKeysHint: "Работают в любом приложении, пока Mimik запущен."
+  cardGlobalKeysHint: "Работают в любом приложении, пока Vienthao запущен."
   zoomLevel: Приближение к клику
   zoomLevelHint: С этого начинаются новые записи. «Авто» сохраняет одинаковый размер всех шагов.
   zoomAuto: Авто
@@ -639,7 +639,7 @@ exportPreview:
   modeVideo: Видео
   encodingVideo: Кодирование предпросмотра видео
   videoFailed: Не удалось создать предпросмотр видео
-  bundle: Файл Mimik
+  bundle: Файл Vienthao
   bundleHint: "Файл .mimik, который можно импортировать и редактировать"
   bundleStripInputs: Удалить введённый текст
   bundleStripInputsHint: "Удаляет его из текста шагов и ссылок. На скриншотах останется то, что было на экране."
@@ -671,45 +671,45 @@ exportMenu:
   gif: GIF
   video: Видео
   cancelProgress: "Отмена · $1%"
-  bundle: Файл Mimik
+  bundle: Файл Vienthao
 
 onboarding:
   getStarted: Начать
   blurTitle: Умное размытие
-  openMimik: Открыть Mimik
+  openMimik: Открыть Vienthao
   letterHello: "И ещё кое-что 👋"
   letterNote: "Пара слов от команды 👋"
-  letterThanks: "Не можем не сказать: $1 За последние пару недель число звёзд Mimik на GitHub просто взлетело, и всё это благодаря вам. Вы делились им с друзьями, коллегами и сообществами, и мы в полном восторге."
+  letterThanks: "Не можем не сказать: $1 За последние пару недель число звёзд Vienthao на GitHub просто взлетело, и всё это благодаря вам. Вы делились им с друзьями, коллегами и сообществами, и мы в полном восторге."
   letterThankYou: "спасибо."
-  letterWorld: "Больше всего в работе над Mimik нас радует то, как им пользуются люди по всему миру. Надеемся, он и дальше будет экономить вам время и деньги, а ваши данные останутся там, где им место: у вас. Есть идея, пожелание или отзыв? $1. Мы читаем каждое сообщение."
+  letterWorld: "Больше всего в работе над Vienthao нас радует то, как им пользуются люди по всему миру. Надеемся, он и дальше будет экономить вам время и деньги, а ваши данные останутся там, где им место: у вас. Есть идея, пожелание или отзыв? $1. Мы читаем каждое сообщение."
   letterSayHi: "Заходите поздороваться на GitHub"
-  letterNewsTitle: "🚀 Большая новость: вышел Mimik Desktop!"
-  letterNewsBody: "Всё, что вы любите в расширении Mimik, теперь прямо на вашем компьютере."
-  letterNewsAction: "Скачать Mimik Desktop"
+  letterNewsTitle: "🚀 Большая новость: вышел Vienthao Desktop!"
+  letterNewsBody: "Всё, что вы любите в расширении Vienthao, теперь прямо на вашем компьютере."
+  letterNewsAction: "Скачать Vienthao Desktop"
   letterNewsBeta: "Бета"
   letterPromiseTitle: "Сначала обещание"
-  letterPromise: "Mimik всегда будет бесплатным и под лицензией MIT. Никаких подвохов и платного доступа в будущем. Это наше обещание вам и замечательному сообществу, которое растёт вокруг проекта."
+  letterPromise: "Vienthao всегда будет бесплатным и под лицензией MIT. Никаких подвохов и платного доступа в будущем. Это наше обещание вам и замечательному сообществу, которое растёт вокруг проекта."
   letterAskTitle: "И небольшая просьба 🙏"
-  letterAskIntro: "Mimik растёт благодаря вам, так что, пожалуйста, продолжайте:"
+  letterAskIntro: "Vienthao растёт благодаря вам, так что, пожалуйста, продолжайте:"
   letterAskWrite: "Напишите о нём в блоге, рассылке или соцсетях (особенно на Reddit, мы обожаем Reddit!)"
   letterAskVideo: "Снимите туториал или обзор на YouTube"
   letterAskFriend: "Расскажите другу или коллеге, которому он понравится"
-  letterSponsor: "Каждая статья, видео и упоминание помогают новым людям найти Mimik, и мы замечаем и ценим каждое. Хотите сделать ещё больше? Вы можете $1. Любая поддержка, большая или маленькая, помогает проекту развиваться."
-  letterSponsorLink: "стать спонсором Mimik на GitHub"
+  letterSponsor: "Каждая статья, видео и упоминание помогают новым людям найти Vienthao, и мы замечаем и ценим каждое. Хотите сделать ещё больше? Вы можете $1. Любая поддержка, большая или маленькая, помогает проекту развиваться."
+  letterSponsorLink: "стать спонсором Vienthao на GitHub"
   letterSignoff: "С любовью,"
   letterTeam: "Команда Westpoint ❤️"
-  helloTitle: "Спасибо, что установили Mimik!"
-  helloMessage: "Выполните задачу один раз, как обычно, и Mimik превратит каждый клик в шаг со скриншотом. Давайте всё настроим, это займёт минуту."
+  helloTitle: "Спасибо, что установили Vienthao!"
+  helloMessage: "Выполните задачу один раз, как обычно, и Vienthao превратит каждый клик в шаг со скриншотом. Давайте всё настроим, это займёт минуту."
   chipDevice: "Работает на вашем устройстве"
   chipAccount: "Без аккаунта"
   chipFree: "Бесплатно и MIT"
   loginWelcome: "С возвращением"
-  loginReady: "Mimik готов"
-  writeTitle: "Как Mimik будет описывать ваши шаги?"
+  loginReady: "Vienthao готов"
+  writeTitle: "Как Vienthao будет описывать ваши шаги?"
   writeMessage: "Каждый клик становится шагом со скриншотом. Выберите, как будет написан его текст. Это можно изменить в любой момент в настройках."
   basicTitle: "Простые заголовки"
   basicMessage: "Понятные заголовки по тому, на что вы кликнули. Работает сразу, ничего настраивать не нужно."
-  basicBest: "Чтобы сразу попробовать Mimik"
+  basicBest: "Чтобы сразу попробовать Vienthao"
   basicExample: "Кликните \"Биллинг\""
   aiChoiceTitle: "AI-описания"
   aiChoiceMessage: "Полные предложения от вашего AI-провайдера, с вашим собственным ключом. Также включает озвучку."
@@ -719,13 +719,13 @@ onboarding:
   exampleMeta: "Шаг 2 · Биллинг"
   recordTitle: "Где показывать управление записью?"
   recordMessage: "Кнопки «Готово», «Пауза» и последний шаг всегда под рукой во время записи. Это можно изменить в любой момент в настройках."
-  panelMessage: "Панель рядом со страницей с кнопками управления и шагами. Открывается по нажатию на значок Mimik."
+  panelMessage: "Панель рядом со страницей с кнопками управления и шагами. Открывается по нажатию на значок Vienthao."
   panelBest: "Удобно на широком экране"
-  cardMessage: "Небольшая карточка поверх страницы, поэтому страница сохраняет полную ширину. Нажмите на значок Mimik, чтобы открыть её."
+  cardMessage: "Небольшая карточка поверх страницы, поэтому страница сохраняет полную ширину. Нажмите на значок Vienthao, чтобы открыть её."
   cardBest: "Удобно на ноутбуке"
   keyPrivacy: "Ваш ключ хранится на этом устройстве и отправляется только выбранному вами провайдеру."
   voiceToggleTitle: "Озвучка"
-  voiceToggleHint: "Говорите, что делаете, и Mimik добавит это к следующему шагу."
+  voiceToggleHint: "Говорите, что делаете, и Vienthao добавит это к следующему шагу."
   voiceNeedsKey: "Для распознавания речи озвучка использует OpenAI или Groq. Добавьте ключ одного из них."
   makeTitle: "Настройте под себя"
   makeMessage: "Всё необязательно. Любой пункт можно изменить позже в настройках."
@@ -733,20 +733,20 @@ onboarding:
   brandHint: "Ваш логотип и цвет в каждом гайде PDF и HTML, который вы экспортируете."
   blurHint: "Размывайте конфиденциальные данные на скриншотах, прежде чем что-либо покинет ваше устройство."
   readyTitle: "Всё готово к записи"
-  readyStepOpen: "Откройте Mimik"
+  readyStepOpen: "Откройте Vienthao"
   readyStepStart: "Нажмите «Начать запись»"
   readyStepClick: "Выполните задачу, кликая как обычно"
   readyStepGuide: "Получите пошаговый гайд"
   pinHere: "Закрепите здесь"
-  pinCardTitle: "Закрепите Mimik, чтобы он был под рукой"
-  pinCardMessage: "Нажмите на значок пазла рядом с адресной строкой и закрепите Mimik на панели инструментов."
+  pinCardTitle: "Закрепите Vienthao, чтобы он был под рукой"
+  pinCardMessage: "Нажмите на значок пазла рядом с адресной строкой и закрепите Vienthao на панели инструментов."
   pinMenuTitle: "Расширения"
-  trayTitle: "Mimik живёт в трее"
-  trayMessage: "Начните запись через значок Mimik рядом с часами или нажмите $1 в любом приложении."
-  menuBarTitle: "Mimik живёт в строке меню"
-  menuBarMessage: "Начните запись через значок Mimik в верхней части экрана или нажмите $1 в любом приложении."
+  trayTitle: "Vienthao живёт в трее"
+  trayMessage: "Начните запись через значок Vienthao рядом с часами или нажмите $1 в любом приложении."
+  menuBarTitle: "Vienthao живёт в строке меню"
+  menuBarMessage: "Начните запись через значок Vienthao в верхней части экрана или нажмите $1 в любом приложении."
   starCardTitle: "Бесплатно и MIT, навсегда"
-  starCardMessage: "Без аккаунта и платного доступа. Звезда на GitHub помогает другим находить Mimik."
+  starCardMessage: "Без аккаунта и платного доступа. Звезда на GitHub помогает другим находить Vienthao."
   demoApp: "Acme Admin"
   demoTitle: "Пригласить коллегу"
   demoField: "Email"
@@ -786,7 +786,7 @@ export:
   endLabel: ГАЙД ЗАВЕРШЁН
   stepsRange: Шаги $1–$2 из $3
   stepOf: Шаг $1 из $2
-  madeWith: Made with Mimik
+  madeWith: Made with Vienthao
   created: Создан
   source: Источник
   step: Шаг
@@ -827,22 +827,22 @@ voice:
 
 micPermission:
   title: Разрешить доступ к микрофону
-  checkingMessage: "Проверяем, есть ли у Mimik уже доступ к микрофону..."
-  promptingMessage: "Браузер запрашивает разрешение. Выберите «Разрешить», чтобы Mimik мог записывать вашу озвучку во время записи гайда. Эта вкладка закроется сама."
+  checkingMessage: "Проверяем, есть ли у Vienthao уже доступ к микрофону..."
+  promptingMessage: "Браузер запрашивает разрешение. Выберите «Разрешить», чтобы Vienthao мог записывать вашу озвучку во время записи гайда. Эта вкладка закроется сама."
   grantedTitle: Микрофон готов
   grantedMessage: "Возвращаем вас к тому, что вы делали."
   deniedTitle: Доступ к микрофону заблокирован
-  deniedMessage: "Браузер блокирует микрофон для Mimik, поэтому озвучка не может записывать. Откройте настройки сайта по значку слева от адресной строки, выберите «Разрешить» для микрофона и попробуйте снова. Запись гайдов работает и без этого."
+  deniedMessage: "Браузер блокирует микрофон для Vienthao, поэтому озвучка не может записывать. Откройте настройки сайта по значку слева от адресной строки, выберите «Разрешить» для микрофона и попробуйте снова. Запись гайдов работает и без этого."
   retry: Попробовать снова
-  privacy: Аудио хранится в памяти только во время записи и отправляется настроенному вами провайдеру транскрипции. Mimik никогда его не сохраняет.
+  privacy: Аудио хранится в памяти только во время записи и отправляется настроенному вами провайдеру транскрипции. Vienthao никогда его не сохраняет.
 
 aiStatus:
   rejected: $1 отклонил ваш API-ключ.
   noCredits: На вашем аккаунте $1 нет кредитов.
-  rateLimited: $1 ограничивает частоту запросов от Mimik.
+  rateLimited: $1 ограничивает частоту запросов от Vienthao.
   modelInvalid: $1 не предоставляет эту модель вашему аккаунту.
   quota: Этот запрос слишком большой для этой модели.
-  network: Mimik не может подключиться к $1.
+  network: Vienthao не может подключиться к $1.
   unknown: $1 отклонил запрос.
   actionCheckKey: Проверьте ключ в настройках.
   actionAddCredits: Пополните баланс и проверьте ключ снова.
@@ -871,8 +871,8 @@ import:
   noteUrls: Ссылки сокращены до адреса страницы.
   noteUrlsOrigin: Ссылки сокращены до адреса сайта.
   errorUnreadable: "Этот файл не открывается. Возможно, он повреждён или неполный."
-  errorNotABundle: "Это не файл Mimik. Выберите файл, экспортированный из Mimik."
-  errorVersion: Этот файл создан в более новой версии Mimik. Обновите Mimik и попробуйте снова.
+  errorNotABundle: "Это не файл Vienthao. Выберите файл, экспортированный из Vienthao."
+  errorVersion: Этот файл создан в более новой версии Vienthao. Обновите Vienthao и попробуйте снова.
   errorEmpty: В этом файле нет шагов.
   errorFailed: Не удалось сохранить гайд в вашу библиотеку. Попробуйте импортировать его снова.
 transcript:
@@ -909,3 +909,14 @@ outline:
   dropped: "$1 отпущен"
   cancelled: "Перемещение $1 отменено"
   selected: Выбран
+
+training:
+  title: "Обучить ИИ"
+  hint: "Заметки для ИИ, который пишет описания шагов. Хранятся в этом браузере и отправляются вашему поставщику ИИ с каждым шагом."
+  match: "Часть адреса страницы"
+  matchPlaceholder: "Часть адреса, например /decisions. Пусто = все страницы"
+  textPlaceholder: "Термины, кто выполняет задачу, стиль..."
+  add: "Добавить заметку"
+  remove: "Удалить заметку"
+  learned: "Описаний, изученных по вашим правкам: $1"
+  forget: "Забыть"

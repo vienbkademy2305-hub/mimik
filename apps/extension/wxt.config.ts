@@ -97,7 +97,7 @@ export default defineConfig({
             sidebar_action: {
               default_panel: "sidepanel.html",
               default_icon: "icon32.png",
-              default_title: "Mimik",
+              default_title: "Vienthao",
               open_at_install: false,
             },
             browser_specific_settings: {

@@ -26,7 +26,7 @@ export class CardFrame {
     const { host, shadow } = createOverlayRoot(STYLE);
     const frame = document.createElement('iframe');
     frame.src = `${browser.runtime.getURL('/recording-card.html')}${this.query}`;
-    frame.setAttribute('aria-label', 'Mimik');
+    frame.setAttribute('aria-label', 'Vienthao');
     shadow.appendChild(frame);
     document.documentElement.appendChild(host);
     this.host = host;

@@ -1,0 +1,6 @@
+.venv/
+voices/
+*.wav
+*.mp3
+*.err
+*.out
